@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ShopZen — Modern E-Commerce</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+        <rect width="28" height="28" rx="8" fill="#6366f1"/>
+        <path d="M7 10h14M9 14h10M11 18h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      ShopZen
+    </a>
+
+    <div class="nav-search">
+      <input id="search-input" type="text" placeholder="Search products…" oninput="handleSearch(this.value)"/>
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showPage('home')">Shop</button>
+      <button class="nav-btn" id="orders-btn" onclick="showPage('orders')" style="display:none">Orders</button>
+      <button class="cart-btn" onclick="openCart()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <div id="auth-area">
+        <button class="btn btn-primary" onclick="showPage('login')">Log In</button>
+        <button class="btn btn-outline" onclick="showPage('register')">Sign Up</button>
+      </div>
+      <div id="user-area" style="display:none">
+        <span id="user-greeting" class="user-greeting"></span>
+        <button class="btn btn-outline" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── PAGES ── -->
+<main id="app">
+
+  <!-- HOME / PRODUCT LISTING -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Discover <span>Amazing</span> Products</h1>
+        <p>Curated deals on electronics, fashion, home goods & more.</p>
+        <button class="btn btn-primary btn-lg" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+      </div>
+      <div class="hero-image">🛍️</div>
+    </div>
+
+    <section id="products-section" class="products-section container">
+      <div class="filters">
+        <div class="filter-chips" id="category-filters">
+          <button class="chip active" onclick="filterCategory(null, this)">All</button>
+        </div>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="">Sort: Default</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+        </select>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <div class="loading-spinner">Loading products…</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <div id="page-detail" class="page">
+    <div class="container detail-container">
+      <button class="back-btn" onclick="showPage('home')">← Back to shop</button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div id="page-orders" class="page">
+    <div class="container">
+      <h2 class="page-title">My Orders</h2>
+      <div id="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="page-login" class="page">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Sign in to your account</p>
+      <div id="login-error" class="alert alert-error" style="display:none"></div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••"/>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="login()">Sign In</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register')">Sign Up</a></p>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="page-register" class="page">
+    <div class="auth-card">
+      <h2>Create account</h2>
+      <p class="auth-sub">Join thousands of happy customers</p>
+      <div id="register-error" class="alert alert-error" style="display:none"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Jane Doe"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min. 6 characters"/>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="register()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign In</a></p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── CART DRAWER ── -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>Shopping Cart</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      Total: <strong id="cart-total">$0.00</strong>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="checkout()">Checkout</button>
+  </div>
+</aside>
+
+<!-- ── TOAST ── -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
